@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Werbegeschenke, die keiner wegwirft — Happy Underdogs</title>
+  <meta name="description" content="Werbeartikel mit Kunst statt Clip-Art. Kuratierte Designs auf Papier — für Unternehmen, die Haltung zeigen wollen.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================
+       CSS VARIABLES — HU DESIGN SYSTEM
+       ============================================ */
+    :root {
+      --purple:      #6B3FA0;
+      --purple-dark: #4A2870;
+      --purple-light: #8B5CC8;
+      --yellow:      #F5C800;
+      --yellow-dark: #D4A900;
+      --black:       #0A0A0A;
+      --white:       #FFFFFF;
+      --off-white:   #F7F5F0;
+      --pink:        #F2A0A0;
+      --pink-light:  #FAD4D4;
+      --gray-light:  #E8E4DF;
+      --gray-mid:    #9A9490;
+
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-serif:   'DM Serif Display', serif;
+      --font-body:    'DM Sans', sans-serif;
+
+      --nav-height: 64px;
+      --section-pad: clamp(60px, 8vw, 120px);
+      --container:   1200px;
+      --radius:      4px;
+    }
+
+    /* ============================================
+       RESET & BASE
+       ============================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background: var(--off-white);
+      color: var(--black);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img, video { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 60px);
+    }
+
+    /* ============================================
+       NAVIGATION
+       ============================================ */
+    .site-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: var(--nav-height);
+      display: flex; align-items: center;
+      padding: 0 clamp(20px, 4vw, 60px);
+      transition: background 0.3s ease, box-shadow 0.3s ease, height 0.35s ease;
+    }
+    .site-nav:not(.scrolled) { background: transparent; }
+    .site-nav.scrolled {
+      background: var(--black);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+      height: 56px;
+    }
+    .nav-inner {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { display: flex; align-items: center; text-decoration: none; }
+    .nav-logo-badge {
+      background: var(--yellow); color: var(--black);
+      font-family: var(--font-display); font-size: 18px;
+      letter-spacing: 0.06em; padding: 10px 13px;
+      line-height: 1.15; text-align: center;
+      transition: font-size 0.35s ease, padding 0.35s ease;
+    }
+    .nav-logo-badge span { display: block; }
+    .site-nav.scrolled .nav-logo-badge { font-size: 10px; padding: 5px 7px; }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 36px; list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--font-body); font-size: 13px; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--white); opacity: 0.85;
+      transition: opacity 0.2s, color 0.2s; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -3px; left: 0;
+      width: 0; height: 2px; background: var(--yellow);
+      transition: width 0.25s ease;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--yellow); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      background: var(--yellow); color: var(--black) !important;
+      font-family: var(--font-display); font-size: 14px !important;
+      letter-spacing: 0.1em !important; padding: 10px 22px;
+      border-radius: var(--radius); opacity: 1 !important;
+      transition: background 0.2s, transform 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--yellow-dark) !important; transform: translateY(-1px); }
+    .nav-cta::after { display: none !important; }
+
+    .nav-burger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px; background: none; border: none;
+    }
+    .nav-burger span {
+      display: block; width: 26px; height: 2px;
+      background: var(--white); border-radius: 2px; transition: all 0.3s ease;
+    }
+
+    /* ============================================
+       TICKER / MARQUEE BANNER
+       ============================================ */
+    .ticker-wrap {
+      width: 100%; background: var(--yellow);
+      overflow: hidden; padding: 10px 0;
+    }
+    .ticker-track {
+      display: flex; width: max-content;
+      animation: ticker-scroll 30s linear infinite;
+    }
+    .ticker-item { display: flex; align-items: center; white-space: nowrap; }
+    .ticker-text {
+      font-family: var(--font-display); font-size: 14px;
+      letter-spacing: 0.12em; color: var(--black);
+      text-transform: uppercase; padding: 0 20px;
+    }
+    .ticker-dot { color: var(--black); opacity: 0.4; font-size: 10px; }
+    @keyframes ticker-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+
+    /* ============================================
+       BUTTONS
+       ============================================ */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-display); font-size: 15px;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 14px 32px; border-radius: var(--radius);
+      border: none; cursor: pointer; transition: all 0.25s ease;
+      text-decoration: none; line-height: 1;
+    }
+    .btn-primary {
+      background: var(--yellow); color: var(--black);
+    }
+    .btn-primary:hover {
+      background: var(--yellow-dark); transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(245, 200, 0, 0.35);
+    }
+    .btn-secondary {
+      background: transparent; color: var(--white);
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+    .btn-secondary:hover {
+      border-color: var(--white); background: rgba(255,255,255,0.1);
+      transform: translateY(-2px);
+    }
+    .btn-dark {
+      background: var(--black); color: var(--white);
+    }
+    .btn-dark:hover {
+      background: #222; transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+
+    /* ============================================
+       SECTION LABELS
+       ============================================ */
+    .section-label {
+      font-family: var(--font-body); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--purple); display: block; margin-bottom: 14px;
+    }
+    .section-label.on-dark { color: var(--yellow); }
+    .section-label.on-yellow { color: var(--purple); }
+    .section-label.on-purple { color: var(--yellow); }
+
+    /* ============================================
+       REVEAL ANIMATIONS
+       ============================================ */
+    .reveal {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.revealed { opacity: 1; transform: translateY(0); }
+    .reveal-left {
+      opacity: 0; transform: translateX(-40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-left.revealed { opacity: 1; transform: translateX(0); }
+    .reveal-right {
+      opacity: 0; transform: translateX(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-right.revealed { opacity: 1; transform: translateX(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ============================================
+       HERO SECTION
+       ============================================ */
+    .hero {
+      min-height: 100vh;
+      background: var(--black);
+      display: flex; flex-direction: column;
+      justify-content: center;
+      padding: calc(var(--nav-height) + 40px) 0 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -20%; right: -10%;
+      width: 60vw; height: 60vw;
+      background: radial-gradient(circle, rgba(107,63,160,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero .container {
+      display: flex; align-items: center; gap: 60px;
+      min-height: calc(100vh - var(--nav-height) - 40px);
+    }
+    .hero-text { flex: 1.2; }
+    .hero-visual { flex: 1; position: relative; }
+
+    .hero-eyebrow {
+      font-family: var(--font-body); font-size: 12px; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--yellow); margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: var(--font-display); font-size: clamp(52px, 7vw, 96px);
+      line-height: 0.92; letter-spacing: 0.02em;
+      text-transform: uppercase; color: var(--white);
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-family: var(--font-serif); font-style: italic;
+      color: var(--yellow); text-transform: none;
+    }
+    .hero-sub {
+      font-size: 17px; color: rgba(255,255,255,0.65);
+      line-height: 1.7; max-width: 520px; margin-bottom: 36px;
+    }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    /* Hero visual — stacked cards */
+    .hero-stack {
+      position: relative; width: 100%; aspect-ratio: 4/5;
+    }
+    .hero-card {
+      position: absolute; border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      transition: transform 0.5s ease;
+    }
+    .hero-card-1 {
+      width: 70%; top: 5%; left: 0;
+      background: var(--purple); aspect-ratio: 3/4;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-family: var(--font-display);
+      font-size: clamp(28px, 3vw, 42px); letter-spacing: 0.05em;
+      text-align: center; padding: 30px;
+      transform: rotate(-4deg);
+    }
+    .hero-card-2 {
+      width: 55%; bottom: 0; right: 0;
+      background: var(--yellow); aspect-ratio: 1/1.2;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--black); font-family: var(--font-serif);
+      font-size: clamp(20px, 2vw, 30px); font-style: italic;
+      text-align: center; padding: 24px;
+      transform: rotate(3deg);
+    }
+    .hero-stack:hover .hero-card-1 { transform: rotate(-2deg) translateY(-8px); }
+    .hero-stack:hover .hero-card-2 { transform: rotate(1deg) translateY(-4px); }
+
+    /* ============================================
+       PAIN SECTION (Problem/Agitation)
+       ============================================ */
+    .pain {
+      background: var(--off-white);
+      padding: var(--section-pad) 0;
+    }
+    .pain-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: start;
+    }
+    .pain h2 {
+      font-family: var(--font-display); font-size: clamp(36px, 5vw, 64px);
+      line-height: 0.95; text-transform: uppercase; margin-bottom: 28px;
+    }
+    .pain h2 em {
+      font-family: var(--font-serif); font-style: italic;
+      color: var(--purple); text-transform: none;
+    }
+    .pain-text p {
+      font-size: 16px; line-height: 1.75; margin-bottom: 18px;
+      color: rgba(10,10,10,0.75);
+    }
+    .pain-text p strong { color: var(--black); }
+
+    .pain-cards {
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .pain-card {
+      background: var(--white);
+      border-left: 4px solid var(--purple);
+      padding: 24px 28px; border-radius: 0 var(--radius) var(--radius) 0;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .pain-card-icon {
+      font-size: 28px; margin-bottom: 8px;
+    }
+    .pain-card h3 {
+      font-family: var(--font-display); font-size: 20px;
+      letter-spacing: 0.06em; margin-bottom: 6px;
+    }
+    .pain-card p {
+      font-size: 14px; color: var(--gray-mid); line-height: 1.6;
+    }
+
+    /* ============================================
+       SOLUTION / OFFER SECTION
+       ============================================ */
+    .offer {
+      background: var(--purple);
+      color: var(--white);
+      padding: var(--section-pad) 0;
+    }
+    .offer h2 {
+      font-family: var(--font-display); font-size: clamp(40px, 5.5vw, 72px);
+      line-height: 0.92; text-transform: uppercase; margin-bottom: 20px;
+    }
+    .offer h2 em {
+      font-family: var(--font-serif); font-style: italic;
+      color: var(--yellow); text-transform: none;
+    }
+    .offer-sub {
+      font-size: 17px; line-height: 1.7;
+      color: rgba(255,255,255,0.7); max-width: 640px;
+      margin-bottom: 48px;
+    }
+    .offer-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    }
+    .offer-item {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px; padding: 32px 28px;
+      transition: transform 0.3s, background 0.3s;
+    }
+    .offer-item:hover {
+      transform: translateY(-4px);
+      background: rgba(255,255,255,0.12);
+    }
+    .offer-item-icon {
+      font-size: 36px; margin-bottom: 16px;
+    }
+    .offer-item h3 {
+      font-family: var(--font-display); font-size: 22px;
+      letter-spacing: 0.06em; margin-bottom: 10px;
+    }
+    .offer-item p {
+      font-size: 14px; line-height: 1.65; color: rgba(255,255,255,0.6);
+    }
+
+    /* ============================================
+       CREDENTIALS
+       ============================================ */
+    .creds {
+      background: var(--yellow);
+      padding: var(--section-pad) 0;
+    }
+    .creds-inner {
+      display: grid; grid-template-columns: 1fr 1.2fr;
+      gap: 60px; align-items: center;
+    }
+    .creds h2 {
+      font-family: var(--font-display); font-size: clamp(36px, 5vw, 58px);
+      line-height: 0.95; text-transform: uppercase; margin-bottom: 20px;
+    }
+    .creds-text p {
+      font-size: 16px; line-height: 1.75; margin-bottom: 16px;
+      color: rgba(10,10,10,0.75);
+    }
+    .creds-logos {
+      display: flex; gap: 40px; align-items: center;
+      flex-wrap: wrap; margin-top: 24px;
+    }
+    .creds-logo {
+      font-family: var(--font-display); font-size: clamp(22px, 3vw, 36px);
+      letter-spacing: 0.04em; color: var(--black); opacity: 0.5;
+      transition: opacity 0.3s;
+    }
+    .creds-logo:hover { opacity: 1; }
+    .creds-quote {
+      background: var(--black); color: var(--white);
+      border-radius: 8px; padding: 40px 36px;
+      position: relative;
+    }
+    .creds-quote::before {
+      content: '\201E'; font-family: var(--font-serif);
+      font-size: 120px; color: var(--yellow); opacity: 0.3;
+      position: absolute; top: -20px; left: 20px; line-height: 1;
+    }
+    .creds-quote blockquote {
+      font-family: var(--font-serif); font-style: italic;
+      font-size: clamp(20px, 2.5vw, 28px); line-height: 1.4;
+      position: relative; z-index: 1;
+    }
+    .creds-quote cite {
+      display: block; margin-top: 20px;
+      font-family: var(--font-body); font-style: normal;
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--yellow);
+    }
+
+    /* ============================================
+       BULLETS / BENEFITS
+       ============================================ */
+    .bullets {
+      background: var(--black); color: var(--white);
+      padding: var(--section-pad) 0;
+    }
+    .bullets h2 {
+      font-family: var(--font-display); font-size: clamp(36px, 5vw, 58px);
+      line-height: 0.95; text-transform: uppercase;
+      text-align: center; margin-bottom: 16px;
+    }
+    .bullets h2 em {
+      font-family: var(--font-serif); font-style: italic;
+      color: var(--yellow); text-transform: none;
+    }
+    .bullets-sub {
+      text-align: center; font-size: 16px; color: rgba(255,255,255,0.5);
+      max-width: 540px; margin: 0 auto 48px;
+    }
+    .bullets-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    }
+    .bullet-item {
+      display: flex; gap: 18px; align-items: flex-start;
+      padding: 24px; border-radius: 8px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: background 0.3s;
+    }
+    .bullet-item:hover { background: rgba(255,255,255,0.08); }
+    .bullet-check {
+      width: 32px; height: 32px; flex-shrink: 0;
+      background: var(--yellow); color: var(--black);
+      border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; font-weight: 700; font-size: 16px;
+    }
+    .bullet-item h4 {
+      font-family: var(--font-display); font-size: 17px;
+      letter-spacing: 0.06em; margin-bottom: 4px;
+    }
+    .bullet-item p {
+      font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.6;
+    }
+
+    /* ============================================
+       PROCESS SECTION
+       ============================================ */
+    .process {
+      background: var(--off-white);
+      padding: var(--section-pad) 0;
+    }
+    .process h2 {
+      font-family: var(--font-display); font-size: clamp(36px, 5vw, 58px);
+      line-height: 0.95; text-transform: uppercase;
+      text-align: center; margin-bottom: 48px;
+    }
+    .process h2 em {
+      font-family: var(--font-serif); font-style: italic;
+      color: var(--purple); text-transform: none;
+    }
+    .process-steps {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+    }
+    .process-step {
+      text-align: center; padding: 32px 20px;
+      border-radius: 8px;
+      background: var(--white);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .process-step:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(107,63,160,0.12);
+    }
+    .step-num {
+      font-family: var(--font-display); font-size: 48px;
+      color: var(--purple); line-height: 1; margin-bottom: 16px;
+    }
+    .process-step h3 {
+      font-family: var(--font-display); font-size: 18px;
+      letter-spacing: 0.06em; margin-bottom: 10px;
+    }
+    .process-step p {
+      font-size: 14px; color: var(--gray-mid); line-height: 1.6;
+    }
+
+    /* ============================================
+       VALUE JUSTIFICATION — VS SECTION
+       ============================================ */
+    .vs {
+      background: var(--purple);
+      color: var(--white);
+      padding: var(--section-pad) 0;
+    }
+    .vs h2 {
+      font-family: var(--font-display); font-size: clamp(36px, 5vw, 58px);
+      line-height: 0.95; text-transform: uppercase;
+      text-align: center; margin-bottom: 12px;
+    }
+    .vs h2 em {
+      font-family: var(--font-serif); font-style: italic;
+      color: var(--yellow); text-transform: none;
+    }
+    .vs-sub {
+      text-align: center; font-size: 16px; color: rgba(255,255,255,0.6);
+      max-width: 560px; margin: 0 auto 48px;
+    }
+    .vs-grid {
+      display: grid; grid-template-columns: 1fr 80px 1fr; gap: 0;
+      align-items: stretch;
+    }
+    .vs-col {
+      padding: 36px 32px; border-radius: 8px;
+    }
+    .vs-bad {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .vs-good {
+      background: var(--yellow); color: var(--black);
+    }
+    .vs-divider {
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 28px;
+      color: var(--yellow);
+    }
+    .vs-col h3 {
+      font-family: var(--font-display); font-size: 22px;
+      letter-spacing: 0.06em; margin-bottom: 20px;
+    }
+    .vs-list {
+      list-style: none;
+    }
+    .vs-list li {
+      font-size: 15px; line-height: 1.7;
+      padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .vs-good .vs-list li {
+      border-bottom-color: rgba(0,0,0,0.08);
+    }
+    .vs-list li span { flex-shrink: 0; font-size: 18px; }
+
+    /* ============================================
+       RISK REVERSAL
+       ============================================ */
+    .guarantee {
+      background: var(--off-white);
+      padding: var(--section-pad) 0;
+    }
+    .guarantee-inner {
+      background: var(--black); color: var(--white);
+      border-radius: 12px; padding: 60px;
+      display: flex; gap: 48px; align-items: center;
+    }
+    .guarantee-badge {
+      flex-shrink: 0; width: 160px; height: 160px;
+      border: 3px solid var(--yellow);
+      border-radius: 50%; display: flex;
+      flex-direction: column; align-items: center;
+      justify-content: center; text-align: center;
+    }
+    .guarantee-badge-big {
+      font-family: var(--font-display); font-size: 48px;
+      color: var(--yellow); line-height: 1;
+    }
+    .guarantee-badge-small {
+      font-family: var(--font-body); font-size: 11px;
+      font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: rgba(255,255,255,0.6);
+      margin-top: 4px;
+    }
+    .guarantee-text h2 {
+      font-family: var(--font-display); font-size: clamp(28px, 4vw, 44px);
+      line-height: 0.95; text-transform: uppercase; margin-bottom: 16px;
+    }
+    .guarantee-text h2 em {
+      font-family: var(--font-serif); font-style: italic;
+      color: var(--yellow); text-transform: none;
+    }
+    .guarantee-text p {
+      font-size: 16px; line-height: 1.75; color: rgba(255,255,255,0.65);
+    }
+
+    /* ============================================
+       CTA SECTION
+       ============================================ */
+    .cta {
+      background: var(--yellow);
+      padding: var(--section-pad) 0;
+      text-align: center;
+    }
+    .cta h2 {
+      font-family: var(--font-display); font-size: clamp(40px, 6vw, 80px);
+      line-height: 0.92; text-transform: uppercase; margin-bottom: 20px;
+    }
+    .cta h2 em {
+      font-family: var(--font-serif); font-style: italic;
+      color: var(--purple); text-transform: none;
+    }
+    .cta-sub {
+      font-size: 17px; line-height: 1.7;
+      color: rgba(10,10,10,0.65); max-width: 540px;
+      margin: 0 auto 36px;
+    }
+    .cta-btns {
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    }
+
+    /* ============================================
+       CONTACT FORM
+       ============================================ */
+    .contact {
+      background: var(--black); color: var(--white);
+      padding: var(--section-pad) 0;
+    }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.3fr; gap: 60px;
+      align-items: start;
+    }
+    .contact h2 {
+      font-family: var(--font-display); font-size: clamp(36px, 5vw, 58px);
+      line-height: 0.92; text-transform: uppercase; margin-bottom: 16px;
+    }
+    .contact h2 em {
+      font-family: var(--font-serif); font-style: italic;
+      color: var(--yellow); text-transform: none;
+    }
+    .contact-info p {
+      font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.55);
+      margin-bottom: 24px;
+    }
+    .contact-detail {
+      font-size: 14px; color: rgba(255,255,255,0.4); line-height: 1.8;
+    }
+    .contact-detail a { color: rgba(255,255,255,0.6); transition: color 0.2s; }
+    .contact-detail a:hover { color: var(--yellow); }
+
+    .contact-form { display: flex; flex-direction: column; gap: 20px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--yellow);
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius); color: var(--white);
+      font-family: var(--font-body); font-size: 15px;
+      padding: 12px 16px; transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--yellow);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-group select option { background: var(--black); }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    .site-footer {
+      background: var(--black); color: var(--white);
+      padding: 48px 0 32px; border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
+    .footer-legal { display: flex; gap: 24px; }
+    .footer-legal a {
+      font-size: 12px; color: rgba(255,255,255,0.3); transition: color 0.2s;
+    }
+    .footer-legal a:hover { color: rgba(255,255,255,0.7); }
+
+    /* ============================================
+       RESPONSIVE
+       ============================================ */
+    @media (max-width: 1024px) {
+      .hero .container { flex-direction: column; gap: 40px; }
+      .hero-visual { max-width: 400px; width: 100%; margin: 0 auto; }
+      .pain-grid { grid-template-columns: 1fr; }
+      .offer-grid { grid-template-columns: 1fr 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .creds-inner { grid-template-columns: 1fr; }
+      .vs-grid { grid-template-columns: 1fr; gap: 20px; }
+      .vs-divider { transform: rotate(90deg); }
+      .guarantee-inner { flex-direction: column; text-align: center; padding: 40px; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-burger { display: flex; }
+      .hero h1 { font-size: clamp(38px, 10vw, 56px); }
+      .offer-grid { grid-template-columns: 1fr; }
+      .bullets-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================== NAV ======================== -->
+  <nav class="site-nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-badge"><span>HAPPY</span><span>UNDERDOGS</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about-1.html">About</a></li>
+        <li><a href="founder.html">Founder Story</a></li>
+        <li><a href="#kontakt" class="nav-cta">Jetzt anfragen</a></li>
+      </ul>
+      <button class="nav-burger" id="burger" aria-label="Menü">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+
+  <!-- ======================== 1. HEADLINE / HERO ======================== -->
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="hero-text">
+        <div class="hero-eyebrow">Werbegeschenke × Happy Underdogs</div>
+        <h1>
+          Dein Logo<br>
+          auf Kunst.<br>
+          Nicht auf <em>Müll.</em>
+        </h1>
+        <p class="hero-sub">
+          Kugelschreiber landen in der Schublade. Unsere Notizbücher, Kalender und Karten landen auf dem Schreibtisch — und bleiben da.
+          Weil sie gut aussehen. Weil sie was auslösen. Weil sie keine Werbung sind, sondern <strong>Geschenke, die man meint.</strong>
+        </p>
+        <div class="hero-btns">
+          <a href="#kontakt" class="btn btn-primary">Sortiment ansehen →</a>
+          <a href="#so-laeuft-es" class="btn btn-secondary">Wie's läuft</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-stack">
+          <div class="hero-card hero-card-1">
+            ALLE<br>GEFÜHLE<br>DÜRFEN<br>SEIN.
+          </div>
+          <div class="hero-card hero-card-2">
+            Karten, Blöcke,<br>Kalender, Poster<br>— alles Papier.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== TICKER ======================== -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <div class="ticker-item"><span class="ticker-text">Faire Vergütung für Künstler:innen</span><span class="ticker-dot">●</span></div>
+      <div class="ticker-item"><span class="ticker-text">Keine Exklusivität</span><span class="ticker-dot">●</span></div>
+      <div class="ticker-item"><span class="ticker-text">Echte Reichweite für Kunst</span><span class="ticker-dot">●</span></div>
+      <div class="ticker-item"><span class="ticker-text">Du bleibst Eigentümer</span><span class="ticker-dot">●</span></div>
+      <div class="ticker-item"><span class="ticker-text">Karten & Kalender mit Seele</span><span class="ticker-dot">●</span></div>
+      <div class="ticker-item"><span class="ticker-text">Designed in NRW</span><span class="ticker-dot">●</span></div>
+      <!-- duplicate for seamless loop -->
+      <div class="ticker-item"><span class="ticker-text">Faire Vergütung für Künstler:innen</span><span class="ticker-dot">●</span></div>
+      <div class="ticker-item"><span class="ticker-text">Keine Exklusivität</span><span class="ticker-dot">●</span></div>
+      <div class="ticker-item"><span class="ticker-text">Echte Reichweite für Kunst</span><span class="ticker-dot">●</span></div>
+      <div class="ticker-item"><span class="ticker-text">Du bleibst Eigentümer</span><span class="ticker-dot">●</span></div>
+      <div class="ticker-item"><span class="ticker-text">Karten & Kalender mit Seele</span><span class="ticker-dot">●</span></div>
+      <div class="ticker-item"><span class="ticker-text">Designed in NRW</span><span class="ticker-dot">●</span></div>
+    </div>
+  </div>
+
+
+  <!-- ======================== 2. OPENING / PAIN ======================== -->
+  <section class="pain">
+    <div class="container">
+      <div class="pain-grid">
+        <div class="pain-text reveal">
+          <span class="section-label">Mal ehrlich</span>
+          <h2>Deine Werbe&shy;geschenke<br>sind <em>peinlich.</em></h2>
+          <p>
+            Okay, vielleicht nicht peinlich. Aber: <strong>Vergessbar.</strong>
+            Stell dir vor, du gibst einem Kunden was in die Hand — und statt "oh, cool!" kommt… nichts.
+            Kein zweiter Blick. Kein "wo hast du DAS her?"
+          </p>
+          <p>
+            Besonders Streuartikel sind ein Kapitel für sich. Da gibt es tolle, kreative, innovative Sachen — die sich nur gut verstecken.
+            Und dann gibt es die Plasteward-auf-dem-Esstisch-Variante. (Du weißt genau, welche wir meinen.)
+          </p>
+          <p>
+            <strong>Was, wenn dein nächstes Werbegeschenk so gut wäre, dass man es auch privat kaufen würde?</strong>
+          </p>
+        </div>
+        <div class="pain-cards">
+          <div class="pain-card reveal reveal-delay-1">
+            <div class="pain-card-icon">🗑️</div>
+            <h3>Das Schubladenproblem</h3>
+            <p>80% aller Werbeartikel landen innerhalb einer Woche in der Schublade. Oder im Müll. Dein Budget gleich mit.</p>
+          </div>
+          <div class="pain-card reveal reveal-delay-2">
+            <div class="pain-card-icon">😐</div>
+            <h3>Der Gähn-Effekt</h3>
+            <p>Ein Kugelschreiber mit Logo. Wow. Total unerwartet. Dein Kunde denkt sich: Exakt gar nichts.</p>
+          </div>
+          <div class="pain-card reveal reveal-delay-3">
+            <div class="pain-card-icon">🏭</div>
+            <h3>Druckerei-Vibes</h3>
+            <p>Katalog-Ware mit deinem Stempel drauf. Das schreit nicht "wir sind kreativ" — das schreit "wir hatten es eilig."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================== 3. CREDENTIALS ======================== -->
+  <section class="creds">
+    <div class="container">
+      <div class="creds-inner">
+        <div class="creds-text reveal-left">
+          <span class="section-label on-yellow">Warum wir?</span>
+          <h2>Wir kommen<br>aus der Werbung.<br>Nicht aus dem Druck.</h2>
+          <p>
+            Happy Underdogs ist ein Independent-Designlabel aus NRW. Unser Gründer hat in der Promo-Branche gelernt — bei Kampagnen für ZDF, Coca-Cola und Die Zeit. Er weiß, was funktioniert.
+            Und was nicht. (Spoiler: Die meisten Streuartikel funktionieren nicht.)
+          </p>
+          <p>
+            Wir machen keine Massenware. Wir kuratieren Kunst von echten Künstler:innen — und bringen sie auf Papier, das du anfassen willst.
+          </p>
+          <div class="creds-logos">
+            <span class="creds-logo">» ZDF</span>
+            <span class="creds-logo">» COCA-COLA</span>
+            <span class="creds-logo">» DIE ZEIT</span>
+          </div>
+        </div>
+        <div class="creds-quote reveal-right">
+          <blockquote>
+            „Alle Gefühle dürfen sein — und wir wollen die Künstler, die genau das in ihre Arbeit packen."
+          </blockquote>
+          <cite>— Sebastian, Gründer Happy Underdogs</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================== 4. OFFER ======================== -->
+  <section class="offer">
+    <div class="container">
+      <span class="section-label on-purple reveal">Was wir machen</span>
+      <h2 class="reveal">Kein Katalog.<br>Ein <em>Sortiment.</em></h2>
+      <p class="offer-sub reveal">
+        Wir sind kein Online-Shop mit 47.000 Artikeln. Bei uns bekommst du eine handverlesene Auswahl an Papierprodukten — jedes Stück mit einem Design, hinter dem echte Kunst steckt.
+      </p>
+      <div class="offer-grid">
+        <div class="offer-item reveal reveal-delay-1">
+          <div class="offer-item-icon">✉️</div>
+          <h3>Grußkarten</h3>
+          <p>Für Kunden, Partner, Mitarbeiter. Anlässe gibt's genug — und unsere Karten sorgen dafür, dass man sich erinnert. An dich.</p>
+        </div>
+        <div class="offer-item reveal reveal-delay-2">
+          <div class="offer-item-icon">📓</div>
+          <h3>Notizbücher & Blöcke</h3>
+          <p>Liegt täglich auf dem Schreibtisch. Jeden Tag dein Logo + ein Design, das Freude macht. Sichtbar. Sichtbar. Sichtbar.</p>
+        </div>
+        <div class="offer-item reveal reveal-delay-3">
+          <div class="offer-item-icon">📅</div>
+          <h3>Kalender</h3>
+          <p>12 Monate, 12 Kunstwerke, dein Branding. Hängt an der Wand — nicht in der Schublade. Das nennt man nachhaltige Werbung.</p>
+        </div>
+        <div class="offer-item reveal reveal-delay-1">
+          <div class="offer-item-icon">🖼️</div>
+          <h3>Poster & Prints</h3>
+          <p>Für Büros, Lounges, Empfangsbereiche. Kunst, die was aussagt — mit deinem Namen drauf. Oder ohne. Geht beides.</p>
+        </div>
+        <div class="offer-item reveal reveal-delay-2">
+          <div class="offer-item-icon">⭐</div>
+          <h3>Sterntaufen</h3>
+          <p>Ja, wirklich. Ein Stern am Himmel, im Namen deines Kunden. Inklusive Zertifikat und App. Der emotionalste Werbeartikel, den es gibt.</p>
+        </div>
+        <div class="offer-item reveal reveal-delay-3">
+          <div class="offer-item-icon">🎁</div>
+          <h3>Custom Packages</h3>
+          <p>Du willst eine Kombi? Karten + Block + Sterntaufe? Wir schnüren dir ein Paket, das sitzt. Sag uns einfach, was du brauchst.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================== 5. BULLETS / BENEFITS ======================== -->
+  <section class="bullets">
+    <div class="container">
+      <span class="section-label on-dark" style="text-align:center;display:block;">Das bekommst du</span>
+      <h2>Fair. Klar.<br><em>Ohne Bullshit.</em></h2>
+      <p class="bullets-sub">Kein Bewerbungsformular mit 30 Feldern. Keine versteckten Kosten. So arbeiten wir:</p>
+      <div class="bullets-grid">
+        <div class="bullet-item reveal">
+          <div class="bullet-check">✓</div>
+          <div>
+            <h4>Kuratierte Designs</h4>
+            <p>Echte Kunst von echten Künstler:innen. Keine Stock-Illustrationen, keine Agentur-Templates. Jedes Motiv handverlesen.</p>
+          </div>
+        </div>
+        <div class="bullet-item reveal reveal-delay-1">
+          <div class="bullet-check">✓</div>
+          <div>
+            <h4>Dein Branding, unser Design</h4>
+            <p>Logo-Integration, die nicht wie ein Fremdkörper wirkt. Wir machen das so, dass es zusammenpasst — nicht aufgeklebt.</p>
+          </div>
+        </div>
+        <div class="bullet-item reveal reveal-delay-2">
+          <div class="bullet-check">✓</div>
+          <div>
+            <h4>Kleine Auflagen möglich</h4>
+            <p>Du musst nicht 10.000 Stück abnehmen. Wir finden eine Lösung, die zu deinem Budget und deinem Anlass passt.</p>
+          </div>
+        </div>
+        <div class="bullet-item reveal reveal-delay-3">
+          <div class="bullet-check">✓</div>
+          <div>
+            <h4>Persönliche Beratung</h4>
+            <p>Kein Chatbot, kein Ticket-System. Du redest mit Menschen. Meistens sogar mit dem Gründer selbst.</p>
+          </div>
+        </div>
+        <div class="bullet-item reveal">
+          <div class="bullet-check">✓</div>
+          <div>
+            <h4>Faire Preise, transparent</h4>
+            <p>Wir sind kein Billiganbieter — aber auch kein Agenturpreismonster. Du bekommst Qualität zu einem Preis, der Sinn ergibt.</p>
+          </div>
+        </div>
+        <div class="bullet-item reveal reveal-delay-1">
+          <div class="bullet-check">✓</div>
+          <div>
+            <h4>Schnell. Meistens.</h4>
+            <p>Standardprodukte ab 2 Wochen. Custom-Projekte nach Absprache. Wir sagen dir ehrlich, was geht — und was nicht.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================== PROCESS ======================== -->
+  <section class="process" id="so-laeuft-es">
+    <div class="container">
+      <span class="section-label" style="text-align:center;display:block;">So läuft's</span>
+      <h2>Vom Anruf<br>zum <em>Wow.</em></h2>
+      <div class="process-steps">
+        <div class="process-step reveal reveal-delay-1">
+          <div class="step-num">01</div>
+          <h3>Du meldest dich</h3>
+          <p>Kurze Nachricht, kurzer Anruf. Sag uns, was du brauchst — wir hören zu.</p>
+        </div>
+        <div class="process-step reveal reveal-delay-2">
+          <div class="step-num">02</div>
+          <h3>Wir schauen rein</h3>
+          <p>Wir prüfen dein Briefing, schauen in unser Sortiment und machen dir einen Vorschlag, der passt.</p>
+        </div>
+        <div class="process-step reveal reveal-delay-3">
+          <div class="step-num">03</div>
+          <h3>Deal steht</h3>
+          <p>Angebot gefällt? Dann legen wir los. Proof, Freigabe, Druck. Sauber durchgetaktet.</p>
+        </div>
+        <div class="process-step reveal reveal-delay-4">
+          <div class="step-num">04</div>
+          <h3>Launch & Hype</h3>
+          <p>Dein Paket landet. Deine Kunden staunen. Du lehnst dich zurück und genießt die Komplimente.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================== 7. VALUE JUSTIFICATION ======================== -->
+  <section class="vs">
+    <div class="container">
+      <span class="section-label on-purple" style="text-align:center;display:block;">Die ehrliche Frage</span>
+      <h2>Passt zu dir?<br><em>Ehrliche Antwort.</em></h2>
+      <p class="vs-sub">Wir sind nicht für jeden. Und das ist okay. Hier ein Quick-Check:</p>
+      <div class="vs-grid">
+        <div class="vs-col vs-bad reveal-left">
+          <h3>✗ Eher nicht, wenn…</h3>
+          <ul class="vs-list">
+            <li><span>✗</span> Du einen All-in-One-Deal mit Exklusivstickern und Tassen suchst.</li>
+            <li><span>✗</span> Dein Budget unter 500 Euro liegt. (Kein Vorwurf, nur ehrlich.)</li>
+            <li><span>✗</span> Du einen Standard-Katalog-Anbieter brauchst, gestern.</li>
+            <li><span>✗</span> Du keinen Wert auf Design legst und „Hauptsache Logo drauf" denkst.</li>
+          </ul>
+        </div>
+        <div class="vs-divider reveal">VS</div>
+        <div class="vs-col vs-good reveal-right">
+          <h3>✓ Perfekt, wenn…</h3>
+          <ul class="vs-list">
+            <li><span>✓</span> Deine Arbeit ästhetisch, emotional oder eigenständig ist.</li>
+            <li><span>✓</span> Du ein Portfolio hast, das etwas hergibt — und mehr rausholen willst.</li>
+            <li><span>✓</span> Du eine Empfehlung brauchst, statt nur eine Bestellung aufzugeben.</li>
+            <li><span>✓</span> Du Lust hast, dein Branding auf echten Produkten zu sehen — gedruckt, veredelt, gefeiert.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================== 8. RISK REVERSAL ======================== -->
+  <section class="guarantee">
+    <div class="container">
+      <div class="guarantee-inner reveal">
+        <div class="guarantee-badge">
+          <span class="guarantee-badge-big">0€</span>
+          <span class="guarantee-badge-small">Risiko</span>
+        </div>
+        <div class="guarantee-text">
+          <h2>Kein Risiko.<br><em>Ehrenwort.</em></h2>
+          <p>
+            Erstgespräch? Kostenlos. Sortiment-Vorschlag? Kostenlos. Und wenn dir unser Entwurf nicht gefällt, zahlst du genau: nichts.
+            Wir verdienen nur, wenn du sagst "Ja, genau so will ich das." — Alles andere wäre Bullshit. (Und Bullshit machen wir nicht.)
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================== 9 + 10. CTA + URGENCY ======================== -->
+  <section class="cta">
+    <div class="container">
+      <span class="section-label on-yellow">Bereit?</span>
+      <h2>Lass uns<br><em>reden.</em></h2>
+      <p class="cta-sub">
+        Kein Bewerbungsformular mit 30 Feldern. Kurze Nachricht reicht — wir melden uns innerhalb von 48h.
+        Und wenn du gerade dein nächstes Event, Mailing oder Onboarding-Kit planst: Perfekter Zeitpunkt.
+      </p>
+      <div class="cta-btns">
+        <a href="#kontakt" class="btn btn-dark">Jetzt Anfrage starten →</a>
+        <a href="tel:+4923398174111" class="btn" style="background:transparent;color:var(--black);border:2px solid var(--black);">Anrufen: 02339 8174 111</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================== CONTACT FORM ======================== -->
+  <section class="contact" id="kontakt">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info reveal-left">
+          <span class="section-label on-dark">Kontakt aufnehmen</span>
+          <h2>Schreib<br><em>einfach.</em></h2>
+          <p>
+            Du musst noch nicht wissen, was genau du willst.
+            Sag uns den Anlass, das ungefähre Budget und wann du's brauchst — den Rest klären wir zusammen.
+          </p>
+          <div class="contact-detail">
+            <a href="mailto:kontakt@happyunderdogs.de">kontakt@happyunderdogs.de</a><br>
+            Tel / Fax: 02339 8174 III<br><br>
+            Mittelstr. 14B<br>
+            45549 Sprockhövel
+          </div>
+        </div>
+        <form class="contact-form reveal-right" onsubmit="event.preventDefault(); alert('Danke! Wir melden uns bei dir.');">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="vorname">Vorname</label>
+              <input type="text" id="vorname" placeholder="Dein Vorname" required>
+            </div>
+            <div class="form-group">
+              <label for="nachname">Nachname</label>
+              <input type="text" id="nachname" placeholder="Dein Nachname">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">E-Mail</label>
+            <input type="email" id="email" placeholder="hey@deinefirma.de" required>
+          </div>
+          <div class="form-group">
+            <label for="interesse">Woran hast du Interesse?</label>
+            <select id="interesse">
+              <option value="">Bitte wählen</option>
+              <option value="karten">Grußkarten</option>
+              <option value="bloecke">Notizbücher & Blöcke</option>
+              <option value="kalender">Kalender</option>
+              <option value="sterntaufe">Sterntaufen</option>
+              <option value="poster">Poster & Prints</option>
+              <option value="custom">Custom Package</option>
+              <option value="sonstiges">Noch nicht sicher</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="nachricht">Nachricht (optional)</label>
+            <textarea id="nachricht" placeholder="Was du uns sagen möchtest, z.B. Anlass, Budget, Menge..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="align-self: flex-start;">
+            Abschicken — Let's go! →
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2026 Happy Underdogs. Alle Rechte vorbehalten.</span>
+        <div class="footer-legal">
+          <a href="#">Impressum</a>
+          <a href="#">Datenschutz</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ======================== SCRIPTS ======================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Sticky Nav
+      const nav = document.getElementById('nav');
+      function updateNav() {
+        if (!nav) return;
+        nav.classList.toggle('scrolled', window.scrollY > 40);
+      }
+      window.addEventListener('scroll', updateNav, { passive: true });
+      updateNav();
+
+      // Burger
+      const burger = document.getElementById('burger');
+      if (burger) {
+        burger.addEventListener('click', () => burger.classList.toggle('open'));
+      }
+
+      // Scroll Reveal
+      const targets = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+      if (targets.length) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              e.target.classList.add('revealed');
+              obs.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+        targets.forEach(el => obs.observe(el));
+      }
+
+      // Smooth scroll
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', function (e) {
+          const t = document.querySelector(this.getAttribute('href'));
+          if (t) {
+            e.preventDefault();
+            const offset = 64;
+            const top = t.getBoundingClientRect().top + window.scrollY - offset;
+            window.scrollTo({ top, behavior: 'smooth' });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
